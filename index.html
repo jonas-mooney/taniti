@@ -5,10 +5,162 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <h1>Test</h1>
+    <div class="first-section-wrapper">
+
+        <h1 class="header-h1">
+            <a href="./index.html">Visit Taniti</a>
+        </h1>
+
+        <div class="nav-bar">
+            <ul>
+                <li><a href="./activities.html">Activities</a></li>
+                <li><a href="./lodging.html">Lodging</a></li>
+                <li><a href="./flights.html">Flights</a></li>
+                <li><a href="./cruises.html">Cruises</a></li>
+            </ul>
+        </div>
+
+        <div class="sixty-five cta-and-image-wrapper">
+            <span class="h2-and-button">
+                <h2>Take your family on the vacation of a lifetime.</h2>
+                <a href="./book.html" class="a-button">Book your stay</a>
+            </span>
+            <img src="./images/family-square-1.jpg" alt="Family walking on beach">
+        </div>
+
+        <div class="sixty-five restaurants">
+            <h2>Visit our five star restaurants</h2>
+            <div class="slideshow-container">
+                <div class="slideshow-container">
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">1 / 3</div>
+                        <img src="./images/food-1.jpg" style="width:100%">
+                        <div class="text">The Island Grill</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">2 / 3</div>
+                        <img src="./images/food-2.jpg" style="width:100%">
+                        <div class="text">House of Taniti</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">3 / 3</div>
+                        <img src="./images/food-3.jpg" style="width:100%">
+                        <div class="text">Filet of Taniti</div>
+                    </div>
+
+                    <a class="prev" onclick="plusSlides(-1)">❮</a>
+                    <a class="next" onclick="plusSlides(1)">❯</a>
+
+                </div>
+
+                <div style="text-align:center">
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="second-section-wrapper">
+        <div class="sixty-five forbes-and-video-wrapper">
+            <h2>"#1 Vacation Destination" -Forbes</h2>
+            <video autoplay muted>
+                <source src="./videos/couple-on-beach.mp4" type="video/mp4">
+            </video>
+
+            <h2 class="about-h2">About Taniti</h2>
+            <p class="content-text">
+                Tanitiis a small, tropical island in the Pacific. While the island has an area of less than 500 square
+                miles, the terrain is varied andincludes both sandy and rocky beaches, a small but safe harbor,
+                lushtropical rainforests, and a mountainous interior that includes asmall, active volcano. Taniti has an
+                indigenous population of about 20,000. Until a recent increase in tourism, most the Tanitian economywas
+                dominated by fishing or agriculture.
+            </p>
+        </div>
+    </div>
+
+    <div class="third-section-wrapper">
+        <h2>Hear why people love Taniti</h2>
+        <div class="sixty-five reviews-wrapper">
+            <span class="indiv-review-box">
+                <p>“Taniti is just wonderful. My family and I love to come and enjoy a quiet and beautiful island with
+                    lots to do.”</p>
+                <span class="review-name-image-date">
+                    <img class="review-image" src="" alt="">
+                    <span class="review-name-date">
+                        <p class="review-name">Jane Doe</p>
+                        <p class="review-date">October 2025</p>
+                    </span>
+                </span>
+            </span>
+            <span class="indiv-review-box">
+                <p>“Taniti is just wonderful. My family and I love to come and enjoy a quiet and beautiful island with
+                    lots to do.”</p>
+                <span class="review-name-image-date">
+                    <img class="review-image" src="" alt="">
+                    <span class="review-name-date">
+                        <p class="review-name">Jane Doe</p>
+                        <p class="review-date">October 2025</p>
+                    </span>
+                </span>
+            </span>
+            <span class="indiv-review-box">
+                <p>“Taniti is just wonderful. My family and I love to come and enjoy a quiet and beautiful island with
+                    lots to do.”</p>
+                <span class="review-name-image-date">
+                    <img class="review-image" src="" alt="">
+                    <span class="review-name-date">
+                        <p class="review-name">Jane Doe</p>
+                        <p class="review-date">October 2025</p>
+                    </span>
+                </span>
+            </span>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+        }
+    </script>
+
 
 </body>
 
